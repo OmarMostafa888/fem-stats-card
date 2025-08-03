@@ -1,0 +1,179 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+
+body {
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+:root {
+  --clr-primary-navy: hsl(233, 47%, 7%);
+  --clr-primary-blue: hsl(244, 37%, 16%);
+  --clr-primary-purple: hsl(277, 64%, 61%);
+
+  --clr-neutral-white-stats: hsl(0, 0%, 100%);
+  --clr-neutral-white-mainp: hsla(0, 0%, 100%, 0.75);
+  --clr-neutral-white-stath: hsla(0, 0%, 100%, 0.6);
+
+  --ff-primary-inter: "Inter", sans-serif;
+  --ff-secondary-lexand: "Lexend Deca", sans-serif;
+}
+
+body {
+  font-family: var(--ff-primary-inter);
+}
+
+main {
+  background-color: var(--clr-primary-navy);
+  color: var(--clr-neutral-white-stath);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background-color: var(--clr-primary-blue);
+  border-radius: 0.5rem;
+  display: flex;
+}
+
+.card__content {
+  padding: 4rem;
+  width: 90%;
+}
+
+.card__title {
+  color: var(--clr-neutral-white-stats);
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05rem;
+  font-weight: 700;
+}
+
+.card__title span {
+  color: var(--clr-primary-purple);
+}
+
+.card__desc {
+  margin-bottom: 4.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  width: 90%;
+}
+
+.card__stats {
+  display: flex;
+  gap: 4rem;
+}
+
+.card__stats-item {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.card__stats-item-title {
+  text-transform: uppercase;
+  font-family: var(--ff-secondary-lexand);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.05rem;
+  margin-top: 0.2rem;
+}
+
+.card__stats-item-value {
+  font-size: 1.5rem;
+  color: var(--clr-neutral-white-stats);
+  font-weight: 700;
+}
+
+.card__img {
+  background-image: url(images/image-header-desktop.jpg);
+  width: 100%;
+  background-size: 100% 100%;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: var(--clr-primary-purple);
+  background-blend-mode: multiply;
+}
+
+@media (max-width: 1035px) {
+  main {
+    padding: 2rem;
+  }
+
+  .card {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .card__title {
+    font-size: 1.8rem;
+  }
+
+  .card__content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2.3rem;
+    width: 100%;
+  }
+
+  .card__desc {
+    width: 100%;
+    margin-bottom: 2.5rem;
+  }
+
+  .card__stats {
+    align-items: center;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  .card__img {
+    background-image: url(images/image-header-mobile.jpg);
+    background-position: center;
+    background-size: 100% 100%;
+    border-radius: 0.5rem 0.5rem 0 0;
+    aspect-ratio: 1.5/1;
+  }
+}
